@@ -35,24 +35,24 @@ export async function MatchList({ offsetDays }: { offsetDays: number }) {
     <div className="flex w-full flex-col gap-6 ">
       {groups.map((group) => (
         <section key={group.id} className="flex flex-col gap-2 ">
-          <h2 className="flex items-center gap-3 font-bold text-md sm:text-xl pb-4">
+          <h2 className="flex items-center gap-3 font-bold text-md sm:text-xl pb-3">
             <Image src={group.matches[0].league.logo} alt="" width={24} height={24} className="size-8 sm:size-10 object-contain" />
             {group.name}
           </h2>
           <ul className="flex flex-col gap-3">
             {group.matches.map((match) => (
               <li key={match.id} className="flex items-center gap-2 ">
-                <span className="w-20 shrink-0 font-medium whitespace-nowrap sm:w-24 text-sm sm:text-xl">
+                <span className="w-16 shrink-0 font-medium whitespace-nowrap sm:w-24 text-sm sm:text-xl">
                   <MatchTime timestamp={match.timestamp} />
                 </span>
-                <span className="flex min-w-0 flex-1 items-center justify-end gap-3 text-right text-sm wrap-break-word sm:text-xl">
-                  {match.home.name}
+                <span className="flex min-w-0 flex-1 items-center justify-end gap-2 text-right sm:gap-3 text-sm wrap-break-word sm:text-xl">
+                  <span className="min-w-0 hyphens-auto">{match.home.name}</span>
                   <Image src={match.home.logo} alt="" width={20} height={20} className="size-8 shrink-0 sm:size-10 object-contain" />
                 </span>
                 <span className="text-foreground text-sm wrap-break-word sm:text-xl">vs</span>
-                <span className="flex min-w-0 flex-1 items-center gap-3 text-sm wrap-break-word sm:text-xl">
+                <span className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:gap-3 wrap-break-word sm:text-xl">
                   <Image src={match.away.logo} alt="" width={20} height={20} className="size-8 shrink-0 sm:size-10 object-contain" />
-                  {match.away.name}
+                  <span className="min-w-0 hyphens-auto">{match.away.name}</span>
                 </span>
               </li>
             ))}
