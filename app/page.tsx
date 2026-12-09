@@ -16,8 +16,8 @@ export default function Home() {
           <h1 className="sm:text-4xl text-2xl font-bold">Quien Juega Hoy?</h1>
 
         </div>
-        <div className="flex flex-col items-center gap-5">
-          <div className="flex flex-row items-center gap-4">
+        <div className="flex flex-col items-center gap-3 sm:gap-5">
+          <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-4">
             <h2 className="sm:text-2xl text-lg font-bold text-center">Bienvenido a la agenda deportiva del futbolero
             </h2>
             <LeaguesInfo />

@@ -146,5 +146,10 @@
   }
   html {
     @apply font-sans;
+    /* Hide the scrollbar but keep scrolling */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
 }

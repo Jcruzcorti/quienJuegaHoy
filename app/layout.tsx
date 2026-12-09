@@ -36,19 +36,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-clip">
+        <div className="sticky top-0 z-20 flex items-center justify-between sm:justify-around bg-background/55 px-3 py-6 pt-2 backdrop-blur-sm mask-b-from-85%">
+          <Link href="/">
+            <Image src="/t90.png" alt="Football total90 image" width={150} height={150} className="h-[60px] w-[60px] sm:h-[70px] sm:w-[70px]" />
+          </Link>
+          <NavBar />
+        </div>
         <div className="mx-auto flex w-full flex-1 flex-col md:max-w-3xl lg:max-w-4xl">
-          <div className="flex items-center justify-between px-3 py-5">
-            <Link href="/">
-              <Image src="/t90.png" alt="Football total90 image" width={150} height={150} className="h-[60px] w-[60px] sm:h-[70px] sm:w-[70px]" />
-            </Link>
-            <NavBar />
-          </div>
-          <div className="flex flex-1 flex-col p-4">{children}</div>
+
+          <div className="flex flex-1 flex-col p-2 pb-10">{children}</div>
         </div>
         <HomeButton />
         <footer className="mt-auto flex items-center justify-center bg-zinc-300 py-2 dark:bg-black">
-          <p className="text-sm text-zinc-800 dark:text-zinc-400 text-center">
+          <p className="text-sm sm:text-md text-zinc-800 dark:text-zinc-400 text-center">
             &copy; {footer.year} {footer.text}
           </p>
         </footer>

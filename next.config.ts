@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "media.api-sports.io" }],
+  },
   turbopack: {
     rules: {
       "*.css": {
