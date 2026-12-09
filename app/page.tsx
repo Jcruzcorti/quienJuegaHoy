@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { LeaguesInfo } from "@/components/leaguesInfo";
 
 export default function Home() {
   return (
     <div className="flex flex-1 items-center justify-center">
-      <main className="flex flex-col  items-center gap-8 p-7">
+      <main className="flex flex-col  items-center gap-8 ">
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <Image
             src="/t90.png"
@@ -13,10 +14,14 @@ export default function Home() {
             className="h-[120px] w-[120px] sm:h-[150px] sm:w-[150px]"
           />
           <h1 className="sm:text-4xl text-2xl font-bold">Quien Juega Hoy?</h1>
+
         </div>
         <div className="flex flex-col items-center gap-5">
-          <h2 className="sm:text-2xl text-lg font-bold text-center">Bienvenido a la agenda deportiva del futbolero.
-          </h2>
+          <div className="flex flex-row items-center gap-4">
+            <h2 className="sm:text-2xl text-lg font-bold text-center">Bienvenido a la agenda deportiva del futbolero
+            </h2>
+            <LeaguesInfo />
+          </div>
           <p className="sm:text-lg text-base text-center ">
             Aquí podrás encontrar la información de los partidos de fútbol del dia de la fecha o del siguiente.
             <br />
