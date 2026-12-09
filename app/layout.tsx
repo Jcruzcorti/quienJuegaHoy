@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <NavBar />
           </div>
-          <div className="flex flex-1 flex-col">{children}</div>
+          <div className="flex flex-1 flex-col p-4">{children}</div>
         </div>
         <HomeButton />
         <footer className="mt-auto flex items-center justify-center bg-zinc-300 py-2 dark:bg-black">
