@@ -2,7 +2,7 @@ import Image from "next/image"
 
 export function BallLoader() {
   return (
-    <div role="status" className="flex flex-col gap-3 flex-1 items-center justify-center py-5">
+    <div role="status" className="flex flex-col gap-4 flex-1 items-center justify-center py-5">
       <Image
         src="/tango.png"
         alt=""

@@ -145,9 +145,10 @@
     background-attachment: fixed;
   }
   html {
-    @apply font-sans;
+    @apply font-sans overflow-x-clip;
     /* Hide the scrollbar but keep scrolling */
     scrollbar-width: none;
+    overscroll-behavior-x: none;
   }
   html::-webkit-scrollbar {
     display: none;
