@@ -4,7 +4,9 @@ import { getArgentinaDate } from "@/lib/dates"
 import { getFixturesByDate } from "@/lib/football/api"
 import { LEAGUES } from "@/lib/football/leagues"
 import type { Match } from "@/lib/football/types"
+import { getMatchState } from "@/lib/football/status"
 import { MatchTime } from "./matchTime"
+import { Separator } from "@base-ui/react"
 
 export async function MatchList({ offsetDays }: { offsetDays: number }) {
   // The date depends on "now", so it must be read at request time.
@@ -34,28 +36,48 @@ export async function MatchList({ offsetDays }: { offsetDays: number }) {
   return (
     <div className="flex w-full flex-col gap-6 ">
       {groups.map((group) => (
-        <section key={group.id} className="flex flex-col gap-2 ">
-          <h2 className="flex items-center gap-3 font-bold text-md sm:text-xl pb-3">
-            <Image src={group.matches[0].league.logo} alt="" width={24} height={24} className="size-8 sm:size-10 object-contain" />
+        <section key={group.id} className="flex flex-col gap-2 rounded-md border bg-background/55 p-2 shadow-xl backdrop-blur-sm sm:p-4">
+          <h2 className="flex items-center gap-3 font-bold text-base sm:text-xl pt-2">
+            <Image src={group.matches[0].league.logo} alt="" width={24} height={24} unoptimized className="size-8 sm:size-10 object-contain" />
             {group.name}
           </h2>
+          <Separator className="w-full h-px bg-gray-400 my-2" />
           <ul className="flex flex-col gap-3">
-            {group.matches.map((match) => (
-              <li key={match.id} className="flex items-center gap-2 ">
-                <span className="w-16 shrink-0 font-medium whitespace-nowrap sm:w-24 text-sm sm:text-xl">
-                  <MatchTime timestamp={match.timestamp} />
-                </span>
-                <span className="flex min-w-0 flex-1 items-center justify-end gap-2 text-right sm:gap-3 text-sm wrap-break-word sm:text-xl">
-                  <span className="min-w-0 hyphens-auto">{match.home.name}</span>
-                  <Image src={match.home.logo} alt="" width={20} height={20} className="size-8 shrink-0 sm:size-10 object-contain" />
-                </span>
-                <span className="text-foreground text-sm wrap-break-word sm:text-xl">vs</span>
-                <span className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:gap-3 wrap-break-word sm:text-xl">
-                  <Image src={match.away.logo} alt="" width={20} height={20} className="size-8 shrink-0 sm:size-10 object-contain" />
-                  <span className="min-w-0 hyphens-auto">{match.away.name}</span>
-                </span>
-              </li>
-            ))}
+            {group.matches.map((match) => {
+              const state = getMatchState(match.status, match.timestamp)
+              // Live scores could be up to 1h old, so only final scores are shown.
+              const hasScore = state === "finished" && match.goals.home !== null && match.goals.away !== null
+
+              return (
+                <li key={match.id} className="flex items-center gap-2 ">
+                  <span className="flex w-16 shrink-0 justify-center flex-col items-center gap-1 font-medium whitespace-nowrap tabular-nums sm:w-24 text-sm sm:text-xl">
+                    <MatchTime timestamp={match.timestamp} />
+                    {state === "live" && (
+                      <span className="animate-pulse rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white sm:text-xs">EN VIVO</span>
+                    )}
+                    {state === "finished" && (
+                      <span className="rounded-full bg-zinc-700 px-1.5 text-[10px] font-bold text-white sm:text-xs">FINAL</span>
+                    )}
+                  </span>
+
+                  <span className="flex min-w-0 flex-1 items-center justify-end gap-2 text-right sm:gap-3 text-sm wrap-break-word sm:text-xl">
+                    <span className="min-w-0 hyphens-auto">{match.home.name}</span>
+                    <Image src={match.home.logo} alt="" width={20} height={20} unoptimized className="size-8 shrink-0 sm:size-10 object-contain" />
+                  </span>
+                  {hasScore ? (
+                    <span className="shrink-0 font-bold whitespace-nowrap tabular-nums text-sm sm:text-lg">
+                      {match.goals.home} - {match.goals.away}
+                    </span>
+                  ) : (
+                    <span className="text-foreground text-sm sm:text-xl wrap-break-word">vs</span>
+                  )}
+                  <span className="flex min-w-0 flex-1 items-center gap-2 text-sm sm:gap-3 wrap-break-word sm:text-xl">
+                    <Image src={match.away.logo} alt="" width={20} height={20} unoptimized className="size-8 shrink-0 sm:size-10 object-contain" />
+                    <span className="min-w-0 hyphens-auto">{match.away.name}</span>
+                  </span>
+                </li>
+              )
+            })}
           </ul>
         </section>
       ))}

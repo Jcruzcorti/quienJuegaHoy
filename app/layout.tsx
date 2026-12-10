@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { NavBar } from "@/components/navBar";
@@ -8,20 +8,20 @@ import Image from "next/image";
 import Link from "next/link";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const oswald = Oswald({ subsets: ['latin'], variable: '--font-heading' });
 
 export const metadata: Metadata = {
-  title: "Quien Juega Hoy",
+  metadataBase: new URL("https://quienjuegahoy.vercel.app"),
+  title: {
+    default: "Quien Juega Hoy",
+    template: "%s · Quien Juega Hoy",
+  },
   description: "Agenda de fútbol: partidos de hoy y de mañana",
+  openGraph: {
+    siteName: "Quien Juega Hoy",
+    locale: "es_AR",
+    type: "website",
+  },
 };
 
 // Footer data
@@ -34,12 +34,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("h-full", "antialiased", "font-sans", inter.variable, oswald.variable)}
     >
       <body className="min-h-full flex flex-col overflow-x-clip">
         <div className="sticky top-0 z-20 flex items-center justify-between sm:justify-around bg-background/55 px-3 py-6 pt-2 backdrop-blur-sm mask-b-from-85%">
           <Link href="/">
-            <Image src="/t90.png" alt="Football total90 image" width={150} height={150} className="h-[60px] w-[60px] sm:h-[70px] sm:w-[70px]" />
+            <Image src="/t90.png" alt="Football total90 image" width={150} height={150} className="h-[60px] w-[60px] sm:h-[70px] sm:w-[70px] shadow-xl backdrop-blur-sm rounded-full" />
           </Link>
           <NavBar />
         </div>
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <HomeButton />
         <footer className="mt-auto flex items-center justify-center bg-zinc-300 py-2 dark:bg-black">
-          <p className="text-sm sm:text-md text-zinc-800 dark:text-zinc-400 text-center">
+          <p className="text-sm sm:text-sm text-zinc-800 dark:text-zinc-400 text-center">
             &copy; {footer.year} {footer.text}
           </p>
         </footer>

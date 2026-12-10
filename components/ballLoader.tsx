@@ -11,7 +11,7 @@ export function BallLoader() {
         loading="eager"
         className="size-20 animate-[spin_3s_linear_infinite] motion-reduce:animate-none sm:size-28"
       />
-      <span className="text-center text-foreground font-bold text-md sm:text-xl">Cargando partidos...</span>
+      <span className="text-center text-foreground font-bold text-base sm:text-xl">Cargando partidos...</span>
     </div>
   )
 }

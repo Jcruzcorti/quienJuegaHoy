@@ -7,7 +7,7 @@ export default function NotFound() {
           Esta página no está dentro de los 11 titulares.
         </h2>
         <p className="text-base sm:text-lg">
-          El VAR revisó la jugada tres veces y no fue penal.
+          El VAR revisó la jugada tres veces y fue claro penal. Revisa la direccion url por favor.
         </p>
       </main>
     </div>
