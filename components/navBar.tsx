@@ -20,7 +20,7 @@ export function NavBar() {
             key={link.href}
             href={link.href}
             className={cn(
-              "flex items-center rounded-sm px-3 sm:px-4 py-1 text-sm sm:text-md font-medium outline-hidden select-none hover:bg-muted",
+              "flex items-center rounded-sm px-3 sm:px-4 py-1 text-sm sm:text-base font-medium outline-hidden select-none hover:bg-muted",
               pathname === link.href && "bg-muted"
             )}
           >

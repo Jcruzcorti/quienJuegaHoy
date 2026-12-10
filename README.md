@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quien Juega Hoy
 
-## Getting Started
+A football agenda for **today's and tomorrow's matches**, with kickoff times in each visitor's timezone.
 
-First, run the development server:
+Live: [quienjuegahoy.vercel.app](https://quienjuegahoy.vercel.app)
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Cache Components)
+- React 19 + TypeScript
+- Tailwind CSS 4 + [shadcn/ui](https://ui.shadcn.com)
+- [API-Football](https://www.api-football.com) v3
+- Deployed on [Vercel](https://vercel.com)
+
+## Getting started
+
+Node.js 22.
 
 ```bash
+npm install
+cp .env.example .env   # then add your API key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Production build             |
+| `npm run start` | Serve the production build   |
+| `npm run lint`  | Run ESLint                   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+`API_KEY_FOOTBALL` — API-Football key, used only on the server. Never commit `.env`. On Vercel, set it for Production and Preview.
 
-To learn more about Next.js, take a look at the following resources:
+## Data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+One API request per date, filtered to a curated list of competitions ([`lib/football/leagues.ts`](lib/football/leagues.ts)) and cached in Vercel's shared runtime cache (`'use cache: remote'`): 20 minutes while a match is in progress, 1 hour otherwise.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Live matches show an **EN VIVO** badge (no score). Finished matches show **FINAL** and the result.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `main` → Production
+- `development` and feature branches → Preview
+- GitHub Actions runs lint and build on push to `development` and `main`

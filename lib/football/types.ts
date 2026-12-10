@@ -15,6 +15,7 @@ export type ApiFixture = {
     home: { name: string; logo: string }
     away: { name: string; logo: string }
   }
+  goals: { home: number | null; away: number | null }
 }
 
 export type ApiFixturesResponse = {
@@ -30,4 +31,5 @@ export type Match = {
   league: { id: number; name: string; logo: string }
   home: { name: string; logo: string }
   away: { name: string; logo: string }
+  goals: { home: number | null; away: number | null }
 }
