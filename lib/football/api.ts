@@ -45,7 +45,8 @@ export async function getFixturesByDate(date: string): Promise<Match[]> {
   // Only one cacheLife call may run: if several do, Next.js keeps the shortest.
   if (matches.some((match) => isAwaitingResult(match.status, match.timestamp))) {
     // Refresh every 20 min while a result is pending (max 3 requests/hour).
-    cacheLife({ stale: 300, revalidate: 20 * 60, expire: 60 * 60 })
+    // Short expire: after 25 min the next visitor waits for fresh data instead of a stale copy.
+    cacheLife({ stale: 300, revalidate: 20 * 60, expire: 25 * 60 })
   } else {
     cacheLife("hours")
   }
