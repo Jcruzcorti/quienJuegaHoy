@@ -121,8 +121,10 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
-    @apply min-h-dvh text-foreground;
+    /* Fallback fills iOS Safari safe areas where the image may not paint. */
+    background-color: hsl(202.98, 19.18%, 51.96%);
     background-image: linear-gradient(
       to top,
       hsl(202.98, 19.18%, 51.96%) 0%,
@@ -143,6 +145,9 @@
       hsl(210, 100%, 98.04%) 100%
     );
     background-attachment: fixed;
+  }
+  body {
+    @apply min-h-dvh text-foreground;
   }
   h1,
   h2 {
