@@ -2,6 +2,7 @@ import React, { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { MatchList } from '@/components/matches/matchList'
 import { BallLoader } from '@/components/ballLoader'
+import { RefreshOnFocus } from '@/components/refreshOnFocus'
 
 export const metadata: Metadata = {
   title: 'Hoy',
@@ -15,6 +16,8 @@ const page = () => {
       <Suspense fallback={<BallLoader />}>
         <MatchList offsetDays={0} />
       </Suspense>
+      {/* This component is used to refresh the page when the user comes back from the background */}
+      <RefreshOnFocus />
     </div>
   )
 }
