@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,11 @@ import Link from "next/link";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const oswald = Oswald({ subsets: ['latin'], variable: '--font-heading' });
+
+export const viewport: Viewport = {
+  // Bottom stop of the page gradient; iOS Safari chrome cannot paint a gradient.
+  themeColor: "hsl(202.98, 19.18%, 51.96%)",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://quienjuegahoy.vercel.app"),
@@ -48,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex flex-1 flex-col p-2 pb-10">{children}</div>
         </div>
         <HomeButton />
-        <footer className="mt-auto flex items-center justify-center bg-zinc-300 py-2 dark:bg-black">
+        <footer className="mt-auto flex items-center justify-center bg-zinc-300 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] dark:bg-black">
           <p className="text-sm sm:text-sm text-zinc-800 dark:text-zinc-400 text-center">
             &copy; {footer.year} {footer.text}
           </p>

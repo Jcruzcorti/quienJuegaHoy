@@ -36,9 +36,12 @@ export function LeaguesInfo() {
             Estas son las competiciones que vas a encontrar en la agenda:
           </DialogDescription>
         </DialogHeader>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+        <ul className="columns-2 gap-x-4 text-sm p-3">
           {LEAGUES.map((league) => (
-            <li key={league.id}>{league.name}</li>
+            // add a bullet point before the league name
+            <li key={league.id} className="break-inside-avoid pb-1 list-disc ">
+              {league.name}
+            </li>
           ))}
         </ul>
         <p className="text-sm text-muted-foreground">
