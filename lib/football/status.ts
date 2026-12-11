@@ -14,6 +14,8 @@ export function getMatchState(status: string, timestamp: number, now = Date.now(
   const elapsed = now - timestamp * 1000
   const inLiveWindow = elapsed >= 0 && elapsed < LIVE_WINDOW_MS
   if (inLiveWindow && (LIVE.has(status) || status === "NS")) return "live"
+  // A cached live status past the window is waiting for FT, not "scheduled".
+  if (LIVE.has(status) && elapsed >= 0 && elapsed < AWAITING_LIVE_MS) return "live"
 
   return "scheduled"
 }
