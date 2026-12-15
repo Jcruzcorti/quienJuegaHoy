@@ -2,35 +2,29 @@
 
 import { useSyncExternalStore } from "react"
 
-// IANA zone ids are ASCII ("Cordoba"); map the usual Spanish/Portuguese spellings.
-const CITY_LABELS: Record<string, string> = {
-  Cordoba: "Córdoba",
-  Bogota: "Bogotá",
-  Asuncion: "Asunción",
-  Panama: "Panamá",
-  "Sao Paulo": "São Paulo",
-  "Mexico City": "Ciudad de México",
-}
-
-function cityFromTimeZone(timeZone: string) {
-  const city = timeZone.split("/").pop()?.replaceAll("_", " ") ?? timeZone
-  return CITY_LABELS[city] ?? city
-}
-
 const subscribe = () => () => {}
-const getBrowserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
-const getServerTimeZone = () => ""
+
+// Browsers expose the timezone, not the city (Barcelona reports "Europe/Madrid"),
+// so we show the zone's localized name, e.g. "Hora de Europa central".
+const getBrowserZoneName = () => {
+  const name = new Intl.DateTimeFormat(navigator.language, { timeZoneName: "longGeneric" })
+    .formatToParts(new Date())
+    .find((part) => part.type === "timeZoneName")?.value
+  const zone = name ?? Intl.DateTimeFormat().resolvedOptions().timeZone
+  return zone.charAt(0).toUpperCase() + zone.slice(1)
+}
+const getServerZoneName = () => ""
 
 export function DeviceTimeZone() {
-  const timeZone = useSyncExternalStore(subscribe, getBrowserTimeZone, getServerTimeZone)
-  if (!timeZone) return null
+  const zoneName = useSyncExternalStore(subscribe, getBrowserZoneName, getServerZoneName)
+  if (!zoneName) return null
 
   return (
     <p
       className="max-w-[35%] shrink-0 text-right leading-tight text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm"
-      title={`Los horarios se muestran en la zona de este dispositivo (${timeZone}).`}
+      title="Los horarios se muestran en la zona horaria de este dispositivo."
     >
-      Hora local · {cityFromTimeZone(timeZone)}
+      {zoneName}
     </p>
   )
 }

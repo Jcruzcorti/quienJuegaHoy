@@ -53,10 +53,10 @@ export async function MatchList({ offsetDays }: { offsetDays: number }) {
                   <span className="flex w-16 shrink-0 justify-center flex-col items-center gap-1 font-medium whitespace-nowrap tabular-nums sm:w-24 text-sm sm:text-xl">
                     <MatchTime timestamp={match.timestamp} />
                     {state === "live" && (
-                      <span className="animate-pulse rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white sm:text-xs">EN VIVO</span>
+                      <span className="inline-block min-w-14 animate-pulse rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white sm:min-w-16 sm:text-xs">EN VIVO</span>
                     )}
                     {state === "finished" && (
-                      <span className="rounded-full bg-zinc-700 px-1.5 text-[10px] font-bold text-white sm:text-xs">FINAL</span>
+                      <span className=" inline-block min-w-14 rounded-full bg-zinc-700 px-1.5 text-[10px] font-bold text-center text-white sm:min-w-16 sm:text-xs">FINAL</span>
                     )}
                   </span>
 
