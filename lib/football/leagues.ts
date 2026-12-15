@@ -25,6 +25,15 @@ export const LEAGUES = [
   // Brasil
   { id: 71, name: "Brasileirão Serie A" },
   { id: 73, name: "Copa do Brasil" },
+
+  // Copas
+  { id: 45, name: "FA Cup" },
+  { id: 528, name: "Community Shield" },
+  { id: 46, name: "EFL Trophy" },
+  { id: 48, name: "Carabao Cup" },
+  { id: 137, name: "Coppa Italia" },
+  { id: 143, name: "Copa del Rey" },
+  // { id: , name: "" },
 ] as const;
 
 export const LEAGUE_IDS: ReadonlySet<number> = new Set(LEAGUES.map((l) => l.id));
