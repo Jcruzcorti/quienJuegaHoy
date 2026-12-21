@@ -21,7 +21,9 @@ export async function MatchList({ offsetDays }: { offsetDays: number }) {
   }
 
   if (!matches) {
-    return <p className="text-center text-foreground font-bold ">No pudimos cargar los partidos. Prueba más tarde.</p>
+    // return <p className="text-center text-foreground font-bold ">No pudimos cargar los partidos. Prueba más tarde.</p>
+    return <p className="text-center text-foreground font-bold ">¡Partido momentáneamente demorado!<br />
+      Estamos teniendo un problema técnico al cargar la agenda. Ya estamos trabajando para solucionarlo y volver a la cancha en breve.</p>
   }
 
   const groups = LEAGUES.map((league) => ({
