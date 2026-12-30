@@ -23,6 +23,30 @@ export type ApiFixturesResponse = {
   response: ApiFixture[]
 }
 
+// Subset of the football-data.org /matches response we actually use.
+type FootballDataTeam = { name: string | null; shortName: string | null; crest: string | null }
+type FootballDataGoals = { home: number | null; away: number | null }
+
+export type FootballDataScore = {
+  duration: string
+  fullTime: FootballDataGoals
+  // Only present when the match went beyond 90 minutes.
+  regularTime?: FootballDataGoals
+  extraTime?: FootballDataGoals
+}
+
+export type FootballDataMatch = {
+  id: number
+  utcDate: string
+  status: string
+  competition: { code: string; emblem: string }
+  homeTeam: FootballDataTeam
+  awayTeam: FootballDataTeam
+  score: FootballDataScore
+}
+
+export type FootballDataResponse = { matches: FootballDataMatch[] }
+
 // Slim shape stored in the cache and passed to components.
 export type Match = {
   id: number
