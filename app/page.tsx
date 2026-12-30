@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LeaguesInfo } from "@/components/leaguesInfo";
+import { AVAILABLE_LEAGUES } from "@/lib/football/matches";
 
 export default function Home() {
   return (
@@ -21,7 +22,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <h2 className="sm:text-2xl text-lg font-bold text-center">Bienvenido a la agenda deportiva del futbolero
             </h2>
-            <LeaguesInfo />
+            <LeaguesInfo leagues={AVAILABLE_LEAGUES} />
           </div>
           <p className="sm:text-lg text-base text-center ">
             Mira quién juega{" "}

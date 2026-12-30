@@ -35,9 +35,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 `API_KEY_FOOTBALL` — API-Football key, used only on the server. Never commit `.env`. On Vercel, set it for Production and Preview.
 
+`API_KEY_FOOTBALL_2` — [football-data.org](https://www.football-data.org) key, used only on the server.
+
+`API_KEY_1` — `true` uses API-Football; `false` (default) uses football-data.org, which covers fewer leagues.
+
 ## Data
 
-One API request per date, filtered to a curated list of competitions ([`lib/football/leagues.ts`](lib/football/leagues.ts)) and cached in Vercel's shared runtime cache (`'use cache: remote'`): 20 minutes while a match is in progress, 1 hour otherwise.
+One API request per date, filtered to a curated list of competitions ([`lib/football/leagues.ts`](lib/football/leagues.ts)) and cached in Vercel's shared runtime cache (`'use cache: remote'`): while a match is in progress, 20 minutes (API-Football) or 5 minutes (football-data.org); 1 hour otherwise.
 
 Live matches show an **EN VIVO** badge (no score). Finished matches show **FINAL** and the result.
 
