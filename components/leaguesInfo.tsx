@@ -12,9 +12,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { LEAGUES } from "@/lib/football/leagues"
 
-export function LeaguesInfo() {
+type LeaguesInfoProps = { leagues: readonly { id: number; name: string }[] }
+
+export function LeaguesInfo({ leagues }: LeaguesInfoProps) {
   return (
     <Dialog>
       <DialogTrigger
@@ -37,7 +38,7 @@ export function LeaguesInfo() {
           </DialogDescription>
         </DialogHeader>
         <ul className="columns-2 gap-x-4 text-sm p-3">
-          {LEAGUES.map((league) => (
+          {leagues.map((league) => (
             // add a bullet point before the league name
             <li key={league.id} className="break-inside-avoid pb-1 list-disc ">
               {league.name}

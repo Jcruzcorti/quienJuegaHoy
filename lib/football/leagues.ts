@@ -37,3 +37,22 @@ export const LEAGUES = [
 ] as const;
 
 export const LEAGUE_IDS: ReadonlySet<number> = new Set(LEAGUES.map((l) => l.id));
+
+export type LeagueId = (typeof LEAGUES)[number]["id"];
+
+// football-data.org competition code -> API-Football league ID.
+// Only the leagues above that its free plan covers.
+export const FOOTBALL_DATA_LEAGUE_IDS: Readonly<Record<string, LeagueId>> = {
+  PL: 39,
+  PD: 140,
+  SA: 135,
+  BL1: 78,
+  FL1: 61,
+  CL: 2,
+  WC: 1,
+  EC: 4,
+  BSA: 71,
+};
+
+const footballDataIds = new Set(Object.values(FOOTBALL_DATA_LEAGUE_IDS));
+export const FOOTBALL_DATA_LEAGUES = LEAGUES.filter((l) => footballDataIds.has(l.id));
